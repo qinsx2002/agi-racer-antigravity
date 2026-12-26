@@ -1,0 +1,14 @@
+[package]
+name = "agi-racer-wasm"
+version = "1.0.0"
+edition = "2021"
+description = "Clean-room Rust reconstruction of AGI Racer's 32-byte packed vertex buffer encoder and WASM memory allocator"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"

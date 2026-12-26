@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1011">
+<meta name="description" content="Drive AGI Racer through a rain-soaked forest circuit. Take the wheel with WASD or the arrow keys, or watch the automatic driver.">
+<title>AGI Racer</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1011;color:#eaf1ec;font:14px system-ui,sans-serif}
+#c{display:block;width:100%;height:100%;outline:0;touch-action:none}
+#boot,#gl-lost{position:fixed;inset:0;background:#0b1011;display:grid;place-content:center;justify-items:center;padding:1.5rem}
+#boot{background:radial-gradient(ellipse at 48% 10%,#1a272b,#0a1012 60%,#05090a);color:#fffaf1;text-align:center}
+#boot[hidden]{display:none}
+#boot strong{font:1000 italic clamp(36px,min(11vw,18vh),106px)/1 "Arial Black",Arial,sans-serif;
+  text-transform:uppercase;letter-spacing:-.075em;white-space:nowrap;padding-right:.07em}
+#boot em{color:#ff493c}
+#boot .load{display:flex;align-items:center;justify-content:space-between;color:#c4cecc;
+  text-transform:uppercase;letter-spacing:.22em;font:700 clamp(10px,1.05vw,13px)/1.4 system-ui;
+  margin-top:2em;justify-self:stretch}
+#boot progress{appearance:none;display:block;width:100%;height:5px;border:0;margin:.85em 0 0;
+  background:#293638;transform:skew(-16deg);accent-color:#ff493c}
+#boot progress::-webkit-progress-bar{background:#293638}
+#boot progress::-webkit-progress-value{background:#ff493c;transition:width .16s ease-out}
+#boot progress::-moz-progress-bar{background:#ff493c}
+</style>
+<script type="module" src="/src/main.js"></script>
+</head>
+<body>
+<canvas id="c" aria-label="AGI Racer. WASD or arrows drive. Hold S to brake then reverse. Enter watches. Space operates the handbrake. Shift boosts. P pauses. R restarts. M toggles mute."></canvas>
+<div id="boot">
+  <strong>AGI <em>Racer</em></strong>
+  <div class="load"><span>Forest stage</span><span id="phase" role="status">Loading</span></div>
+  <progress id="bar" aria-label="Loading forest stage" max="100" value="0"></progress>
+</div>
+</body>
+</html>

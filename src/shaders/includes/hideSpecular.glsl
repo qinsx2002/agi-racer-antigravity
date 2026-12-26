@@ -1,0 +1,1 @@
+float a1=max(a*.40,.028);spec=vec3(.048*NL*sh*(.34*D_GGX(nhs,a1)*V_SmithC(nvs,nls+.001,a1)+.66*D_GGX(nhs,a)*V_SmithC(nvs,nls+.001,a))*(1.+14.*pow5(1.-VH)));

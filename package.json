@@ -1,0 +1,19 @@
+{
+  "name": "agi-racer-antigravity",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Modular WebGL 2, GLSL, Web Audio, and Rust/WASM source reconstruction of AGI Racer (morluto/rea static analysis)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:single": "node scripts/build-single-html.mjs",
+    "build:single:perf": "node scripts/build-single-html.mjs --perf",
+    "build:single:lossless": "node scripts/build-single-html.mjs --lossless",
+    "preview": "vite preview",
+    "test:wasm": "cargo test --manifest-path wasm/Cargo.toml"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
